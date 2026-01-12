@@ -10,7 +10,7 @@ type MapProps = {
   stage: 'idle' | 'searching' | 'selecting_service' | 'finding_captain' | 'in_ride' | 'trip_summary';
   activeRide?: Ride | null;
   selectedService?: Service['id'];
-  center?: google.maps.LatLngLiteral | null;
+  center?: { lat: number; lng: number } | null;
   onCenterChange?: () => void;
   showOtherCaptains?: boolean;
 };
@@ -58,7 +58,7 @@ function useOnlineStatus() {
 }
 
 export default function Map({ stage, activeRide, selectedService, center, onCenterChange, showOtherCaptains = true }: MapProps) {
-  const mapRef = useRef<google.maps.Map | null>(null);
+  const mapRef = useRef<any>(null);
   const { firestore } = useFirebase();
   const isUserOnline = useOnlineStatus();
 
@@ -222,6 +222,21 @@ export default function Map({ stage, activeRide, selectedService, center, onCent
         <div className="absolute transition-all duration-100 ease-linear pointer-events-none z-20" style={{ top: `${captainPosition.y}%`, left: `${captainPosition.x}%` }}>
           <VehicleIcon service={activeRide!.service} />
         </div>
+      )}
+
+      {/* Heatmap Zones (Simulated Demand) */}
+      {isUserOnline && (stage === 'idle' || stage === 'searching') && (
+        <>
+          {/* Zone 1: High Demand (Red) */}
+          <div className="absolute z-10 w-32 h-32 bg-red-500/20 rounded-full blur-xl animate-pulse pointer-events-none" style={{ top: '40%', left: '60%' }}></div>
+          <div className="absolute z-10 w-24 h-24 bg-red-500/10 rounded-full blur-2xl pointer-events-none" style={{ top: '40%', left: '60%' }}></div>
+
+          {/* Zone 2: Moderate Demand (Yellow) */}
+          <div className="absolute z-10 w-40 h-40 bg-yellow-500/20 rounded-full blur-xl pointer-events-none" style={{ top: '20%', left: '30%' }}></div>
+
+          {/* Zone 3: Surge (Purple) */}
+          <div className="absolute z-10 w-28 h-28 bg-purple-500/20 rounded-full blur-xl pointer-events-none" style={{ top: '70%', left: '50%' }}></div>
+        </>
       )}
 
       {/* Status Text on Map */}

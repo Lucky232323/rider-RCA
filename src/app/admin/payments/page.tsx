@@ -1,4 +1,6 @@
 
+'use client';
+
 import { useMemo, useState } from 'react';
 import type { User, Screen, Ride } from '@/lib/types';
 import AdminLayout from '@/components/admin/AdminLayout';
@@ -14,6 +16,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Bar, BarChart, ResponsiveContainer, XAxis, YAxis, Tooltip } from 'recharts';
 import { Button } from '@/components/ui/button';
 import { Calendar } from '@/components/ui/calendar';
+import { DatePickerWithRange } from '@/components/ui/date-range-picker';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { cn } from '@/lib/utils';
 import type { DateRange } from 'react-day-picker';
@@ -196,45 +199,11 @@ export default function AdminPaymentsPage({ user, onLogout, navigateTo, currentS
             <p className="text-muted-foreground mt-1">Track revenue, transactions, and payment methods.</p>
           </div>
           <div className="flex flex-col sm:flex-row gap-3 w-full md:w-auto">
-            <Popover>
-              <PopoverTrigger asChild>
-                <Button
-                  id="date"
-                  variant={"outline"}
-                  className={cn(
-                    "w-full sm:w-[260px] justify-start text-left font-normal bg-white dark:bg-gray-950 border-input shadow-sm hover:bg-gray-50 focus:ring-2 focus:ring-blue-500 transition-all",
-                    !date && "text-muted-foreground"
-                  )}
-                >
-                  <CalendarIcon className="mr-2 h-4 w-4 text-blue-600" />
-                  {date?.from ? (
-                    date.to ? (
-                      <span className="font-medium">
-                        {format(date.from, "MMM dd, yyyy")} - {format(date.to, "MMM dd, yyyy")}
-                      </span>
-                    ) : (
-                      format(date.from, "MMM dd, yyyy")
-                    )
-                  ) : (
-                    <span>Pick a date range</span>
-                  )}
-                </Button>
-              </PopoverTrigger>
-              <PopoverContent className="w-auto p-0" align="end">
-                <div className="p-3 border-b bg-gray-50/50">
-                  <p className="text-sm font-medium text-gray-500">Select Range</p>
-                </div>
-                <Calendar
-                  initialFocus
-                  mode="range"
-                  defaultMonth={date?.from}
-                  selected={date}
-                  onSelect={setDate}
-                  numberOfMonths={2}
-                  className="p-3 pointer-events-auto"
-                />
-              </PopoverContent>
-            </Popover>
+            <DatePickerWithRange
+              date={date}
+              setDate={setDate}
+              className="w-full sm:w-[260px]"
+            />
 
             <Button className="gap-2 bg-blue-600 hover:bg-blue-700 text-white shadow-md active:scale-95 transition-all" onClick={handleExport}>
               <ArrowDownRight className="h-4 w-4" />

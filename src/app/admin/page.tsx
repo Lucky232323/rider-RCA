@@ -92,28 +92,44 @@ export default function AdminLoginPage({ navigateTo, onLoginSuccess }: AdminLogi
   };
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center bg-gray-100 dark:bg-gray-900 p-4">
-      <Card className="w-full max-w-sm shadow-2xl border-t-4 border-t-blue-600">
+    <div className="min-h-screen flex flex-col items-center justify-center bg-slate-50 relative overflow-hidden text-slate-900 font-sans">
+
+      {/* Background Dot Pattern */}
+      <div className="absolute inset-0 z-0 opacity-[0.4]" style={{
+        backgroundImage: 'radial-gradient(#CBD5E1 1px, transparent 1px)',
+        backgroundSize: '24px 24px'
+      }}></div>
+
+      <Card className="w-full max-w-[400px] shadow-2xl border-0 relative z-10 bg-white/80 backdrop-blur-xl rounded-2xl overflow-hidden">
+        {/* Top Blue Accent */}
+        <div className="h-1.5 w-full bg-gradient-to-r from-blue-600 to-indigo-600"></div>
+
         <form onSubmit={handleAdminLogin}>
-          <CardHeader className="relative items-center text-center pt-10">
-            <Button variant="ghost" size="icon" onClick={() => navigateTo('role-selection')} className="absolute top-4 left-4" type="button">
+          <CardHeader className="relative items-center text-center pt-8 pb-2">
+
+            <Button variant="ghost" size="icon" onClick={() => navigateTo('role-selection')} className="absolute top-3 left-3 hover:bg-slate-100 rounded-full h-8 w-8 text-slate-500" type="button">
               <ArrowLeft className="h-5 w-5" />
             </Button>
-            <div className="p-3 bg-blue-100 dark:bg-blue-900/30 rounded-full w-fit mb-2">
-              <LayoutDashboard className="h-8 w-8 text-blue-600 dark:text-blue-400" />
+
+            <div className="p-4 bg-blue-50 rounded-full w-20 h-20 flex items-center justify-center mb-4 ring-8 ring-blue-50/50">
+              <div className="bg-blue-600 p-2.5 rounded-xl shadow-lg shadow-blue-600/20">
+                <LayoutDashboard className="h-8 w-8 text-white" />
+              </div>
             </div>
-            <CardTitle className="pt-2 text-2xl">Admin Portal</CardTitle>
-            <CardDescription>Secure access for management</CardDescription>
+
+            <CardTitle className="text-2xl font-bold tracking-tight text-slate-800">Admin Portal</CardTitle>
+            <CardDescription className="text-slate-500 font-medium">Secure access for management</CardDescription>
           </CardHeader>
-          <CardContent className="space-y-4 px-6 pb-4">
 
-            <div className="bg-blue-50 dark:bg-blue-900/10 p-3 rounded-md flex gap-3 items-start text-xs text-blue-700 dark:text-blue-300">
-              <ShieldAlert className="h-5 w-5 shrink-0" />
-              <p>This area is restricted. All login attempts are logged for security purposes.</p>
+          <CardContent className="space-y-5 px-8 pb-6">
+
+            <div className="bg-blue-50 border border-blue-100 p-3 rounded-lg flex gap-3 items-start">
+              <ShieldAlert className="h-5 w-5 shrink-0 text-blue-600 mt-0.5" />
+              <p className="text-xs text-blue-800 font-medium leading-relaxed">This area is restricted. All login attempts are logged for security.</p>
             </div>
 
-            <div className="space-y-2">
-              <Label htmlFor="email">Admin Email</Label>
+            <div className="space-y-1.5">
+              <Label htmlFor="email" className="font-bold text-slate-700">Admin Email</Label>
               <Input
                 id="email"
                 type="email"
@@ -121,11 +137,11 @@ export default function AdminLoginPage({ navigateTo, onLoginSuccess }: AdminLogi
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
-                className="h-12"
+                className="h-11 border-slate-200 focus-visible:ring-blue-600 bg-white"
               />
             </div>
-            <div className="space-y-2">
-              <Label htmlFor="password">Password</Label>
+            <div className="space-y-1.5">
+              <Label htmlFor="password" className="font-bold text-slate-700">Password</Label>
               <Input
                 id="password"
                 type="password"
@@ -133,17 +149,20 @@ export default function AdminLoginPage({ navigateTo, onLoginSuccess }: AdminLogi
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required
-                className="h-12"
+                className="h-11 border-slate-200 focus-visible:ring-blue-600 bg-white"
               />
             </div>
           </CardContent>
-          <CardFooter className="flex flex-col gap-4 p-6">
-            <Button type="submit" className="w-full h-12 text-base font-semibold bg-blue-600 hover:bg-blue-700 text-white shadow-lg shadow-blue-500/20" disabled={isSubmitting}>
+
+          <CardFooter className="flex flex-col gap-4 px-8 pb-8 pt-2">
+            <Button type="submit" className="w-full h-12 text-base font-bold bg-blue-600 hover:bg-blue-700 text-white shadow-lg shadow-blue-600/20 rounded-xl transition-all active:scale-[0.98]" disabled={isSubmitting}>
               {isSubmitting ? <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Verifying...</> : 'Authenticate'}
             </Button>
           </CardFooter>
         </form>
       </Card>
+
+      <p className="absolute bottom-6 text-slate-400 text-xs font-semibold uppercase tracking-widest pointer-events-none">Restricted Area • Authorized Personnel Only</p>
     </div>
   );
 }

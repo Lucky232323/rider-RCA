@@ -65,7 +65,20 @@ export type CaptainProfile = {
   isOnline?: boolean;
   location?: GeoPoint;
   lastLocationUpdate?: any; // Firestore Timestamp
+  image?: string;
 }
+
+export type AppFeedback = {
+  id: string;
+  userId: string;
+  userName: string;
+  userPhone: string;
+  type: 'bug' | 'suggestion' | 'complaint' | 'other';
+  subject: string;
+  description: string;
+  status: 'new' | 'reviewed' | 'resolved';
+  createdAt: any;
+};
 
 export type Ride = {
   id: string;
@@ -97,6 +110,9 @@ export type Ride = {
   rentalPackage?: any;
   receiverName?: string;
   receiverPhone?: string;
+  // Rating fields
+  rating?: number;
+  review?: string;
 };
 
 export type Message = {

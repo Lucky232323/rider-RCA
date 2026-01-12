@@ -1,0 +1,19 @@
+# UI/UX Gap Analysis
+
+- [ ] Analyze codebase structure for Rider, Captain, and Admin apps
+    - [x] Check `src/app` (Rider/Shared)
+    - [x] Check `src/app/admin` (Admin)
+    - [x] Check Captain specific folders
+- [ ] Read [src/app/captain-dashboard/page.tsx](file:///c:/Users/sirig/Downloads/app2-main/app2-main/src/app/captain-dashboard/page.tsx)
+- [ ] Read [src/app/page.tsx](file:///c:/Users/sirig/Downloads/app2-main/app2-main/src/app/page.tsx)
+- [ ] Search for Auth/Login implementation
+- [ ] Identify key missing features for Rider App
+- [ ] Identify key missing features for Captain App
+- [ ] Identify key missing features for Admin App
+- [ ] Deep Analysis of Auth & Onboarding
+    - [ ] Read `src/components/app/LoginPage.tsx`
+    - [ ] Read [src/app/captain-documents/page.tsx](file:///c:/Users/sirig/Downloads/app2-main/app2-main/src/app/captain-documents/page.tsx)
+- [ ] Deep Analysis of Admin & Navigation
+    - [ ] Read `src/app/admin/dashboard/page.tsx`
+    - [ ] Check Back Button handling in [src/app/page.tsx](file:///c:/Users/sirig/Downloads/app2-main/app2-main/src/app/page.tsx)
+- [ ] Compile Master List of Missing Features

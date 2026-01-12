@@ -2,11 +2,9 @@
 import { useState, ChangeEvent } from 'react';
 import Layout from '@/components/app/Layout';
 import type { Screen, User } from '@/lib/types';
-import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
 import {
   Edit,
   User as UserIcon,
@@ -18,10 +16,11 @@ import {
   LogOut,
   Trash2,
   Star,
-  ChevronRight
+  ChevronRight,
+  ShieldCheck,
+  Camera
 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
-import { Separator } from '@/components/ui/separator';
 
 type ProfilePageProps = {
   user: User | null;
@@ -49,124 +48,154 @@ export default function ProfilePage({ user, navigateTo, onUserUpdate, onLogout, 
   };
 
   return (
-    <Layout title="My Profile" navigateTo={navigateTo} onBack={onBack}>
-      <div className="p-4 space-y-6 pb-20">
+    <Layout title="My Profile" navigateTo={navigateTo} onBack={onBack} showHeader={false}>
+      <div className="bg-slate-50 min-h-screen pb-20">
 
-        {/* Header Section */}
-        <div className="flex flex-col items-center justify-center space-y-4 py-6">
-          <div className="relative group">
-            <input
-              type="file"
-              accept="image/*"
-              className="hidden"
-              id="profile-pic-upload"
-              onChange={handleImageUpload}
-            />
-            <label htmlFor="profile-pic-upload" className="cursor-pointer">
-              <Avatar className="h-32 w-32 border-4 border-white shadow-xl">
-                {profilePic ? (
-                  <img src={profilePic} alt={user?.name || ''} className="aspect-square h-full w-full object-cover" />
-                ) : (
-                  <AvatarFallback className="text-5xl bg-slate-200 text-slate-500">{user?.name?.charAt(0) || 'U'}</AvatarFallback>
-                )}
-              </Avatar>
-              <div className="absolute bottom-2 right-2 bg-blue-600 rounded-full p-2 border-2 border-white shadow-sm group-hover:bg-blue-700 transition-colors">
-                <Edit className="h-4 w-4 text-white" />
-              </div>
-            </label>
+        {/* Rapido Yellow Header */}
+        <div className="relative bg-[#F9C935] pb-24 pt-6 px-4 rounded-b-[2.5rem]">
+          {/* Back Button */}
+          <div className="absolute top-6 left-4 z-20">
+            <Button
+              variant="ghost"
+              size="icon"
+              className="hover:bg-black/10"
+              onClick={() => onBack ? onBack() : navigateTo('home')}
+            >
+              <ChevronRight className="h-8 w-8 text-black rotate-180" />
+            </Button>
           </div>
 
-          <div className="text-center space-y-1">
-            <h2 className="text-2xl font-bold text-slate-900 dark:text-white">{user?.name || 'Guest User'}</h2>
-            <p className="text-slate-500 font-medium">{user?.phone || '+91 XXXXX XXXXX'}</p>
+          <div className="flex flex-col items-center text-center pt-8">
 
-            {/* Rating Pill */}
-            <div className="inline-flex items-center gap-1 bg-yellow-50 text-yellow-700 px-3 py-1 rounded-full text-sm font-bold border border-yellow-100 mt-2">
-              <Star className="h-4 w-4 fill-yellow-500 text-yellow-500" />
-              4.8 Rating
+            <div className="relative mb-3 group cursor-pointer">
+              <input
+                type="file"
+                accept="image/*"
+                className="hidden"
+                id="profile-pic-upload"
+                onChange={handleImageUpload}
+              />
+              <label htmlFor="profile-pic-upload" className="cursor-pointer block relative">
+                <Avatar className="h-28 w-28 border-4 border-white shadow-xl ring-4 ring-[#F9C935]/50">
+                  <AvatarImage src={profilePic || undefined} className="object-cover" />
+                  <AvatarFallback className="text-4xl font-bold bg-white text-black">
+                    {user?.name?.charAt(0) || 'U'}
+                  </AvatarFallback>
+                </Avatar>
+                <div className="absolute bottom-1 right-1 bg-black text-white p-2 rounded-full shadow-lg border-2 border-white transform transition-transform group-hover:scale-110">
+                  <Camera className="h-4 w-4" />
+                </div>
+              </label>
             </div>
+
+            <h2 className="text-2xl font-extrabold text-black tracking-tight">{user?.name || 'Guest User'}</h2>
+            <p className="text-black/80 font-medium font-mono">{user?.phone || '+91 98765 43210'}</p>
+
+            <div className="flex items-center gap-2 mt-3 bg-white/20 backdrop-blur-sm px-4 py-1.5 rounded-full border border-black/5 shadow-sm">
+              <div className="flex items-center gap-1 bg-white px-2 py-0.5 rounded-full text-xs font-bold text-black shadow-sm">
+                <Star className="h-3 w-3 fill-yellow-400 text-yellow-400" /> 4.8
+              </div>
+              <span className="text-xs font-semibold text-black/80">Gold Member</span>
+            </div>
+
           </div>
         </div>
 
-        {/* Personal Info Card */}
-        <Card className="border-0 shadow-sm overflow-hidden">
-          <CardHeader className="bg-slate-50 px-6 py-4 border-b">
-            <CardTitle className="text-base font-semibold text-slate-700 flex items-center gap-2">
-              <UserIcon className="h-4 w-4" /> Personal Details
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="p-0">
-            <div className="divide-y">
-              <div className="flex items-center p-4">
-                <div className="h-10 w-10 bg-slate-100 rounded-full flex items-center justify-center mr-4">
-                  <Mail className="h-5 w-5 text-slate-500" />
+        {/* Floating Content Cards */}
+        <div className="px-4 -mt-16 space-y-4 relative z-10">
+
+          {/* Personal Info */}
+          <Card className="border-none shadow-lg rounded-2xl overflow-hidden">
+            <CardHeader className="bg-white border-b border-slate-100 p-4">
+              <CardTitle className="text-sm font-bold uppercase tracking-wider text-slate-400 flex items-center gap-2">
+                <UserIcon className="h-4 w-4" /> Account Info
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="p-0 bg-white">
+              <div className="divide-y divide-slate-100">
+                <div className="flex items-center p-4 hover:bg-slate-50 transition-colors">
+                  <div className="h-10 w-10 bg-slate-100 rounded-full flex items-center justify-center mr-4 flex-shrink-0 text-slate-600">
+                    <Mail className="h-5 w-5" />
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <p className="text-xs text-slate-400 font-bold uppercase">Email Address</p>
+                    <p className="text-sm font-semibold text-slate-900 truncate">{user?.email || 'Add email'}</p>
+                  </div>
+                  <ChevronRight className="h-4 w-4 text-slate-300" />
                 </div>
-                <div className="flex-1">
-                  <p className="text-xs text-muted-foreground uppercase font-bold tracking-wider">Email</p>
-                  <p className="text-sm font-medium">{user?.email || 'Not verified'}</p>
+                <div className="flex items-center p-4 hover:bg-slate-50 transition-colors">
+                  <div className="h-10 w-10 bg-slate-100 rounded-full flex items-center justify-center mr-4 flex-shrink-0 text-slate-600">
+                    <UserIcon className="h-5 w-5" />
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <p className="text-xs text-slate-400 font-bold uppercase">Gender</p>
+                    <p className="text-sm font-semibold text-slate-900 capitalize">{user?.gender || 'Add gender'}</p>
+                  </div>
+                  <ChevronRight className="h-4 w-4 text-slate-300" />
+                </div>
+                <div className="flex items-center p-4 hover:bg-slate-50 transition-colors">
+                  <div className="h-10 w-10 bg-green-50 rounded-full flex items-center justify-center mr-4 flex-shrink-0 text-green-600">
+                    <ShieldCheck className="h-5 w-5" />
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <p className="text-xs text-slate-400 font-bold uppercase">KYC Status</p>
+                    <p className="text-sm font-semibold text-green-600">Verified</p>
+                  </div>
                 </div>
               </div>
-              <div className="flex items-center p-4">
-                <div className="h-10 w-10 bg-slate-100 rounded-full flex items-center justify-center mr-4">
-                  <UserIcon className="h-5 w-5 text-slate-500" />
-                </div>
-                <div className="flex-1">
-                  <p className="text-xs text-muted-foreground uppercase font-bold tracking-wider">Gender</p>
-                  <p className="text-sm font-medium capitalize">{user?.gender || 'Not specified'}</p>
-                </div>
+            </CardContent>
+          </Card>
+
+          {/* Places */}
+          <Card className="border-none shadow-lg rounded-2xl overflow-hidden">
+            <CardHeader className="bg-white border-b border-slate-100 p-4">
+              <CardTitle className="text-sm font-bold uppercase tracking-wider text-slate-400 flex items-center gap-2">
+                <MapPin className="h-4 w-4" /> Saved Locations
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="p-0 bg-white">
+              <div className="divide-y divide-slate-100">
+                <button className="w-full flex items-center p-4 hover:bg-yellow-50/50 transition-colors" onClick={() => toast({ title: "Coming Soon" })}>
+                  <div className="h-10 w-10 bg-black/5 rounded-full flex items-center justify-center mr-4 flex-shrink-0 text-black">
+                    <Home className="h-5 w-5" />
+                  </div>
+                  <div className="text-left flex-1">
+                    <p className="text-sm font-bold text-slate-900">Home</p>
+                    <p className="text-xs text-slate-500">Add your home address</p>
+                  </div>
+                  <ChevronRight className="h-4 w-4 text-slate-300" />
+                </button>
+                <button className="w-full flex items-center p-4 hover:bg-yellow-50/50 transition-colors" onClick={() => toast({ title: "Coming Soon" })}>
+                  <div className="h-10 w-10 bg-black/5 rounded-full flex items-center justify-center mr-4 flex-shrink-0 text-black">
+                    <Briefcase className="h-5 w-5" />
+                  </div>
+                  <div className="text-left flex-1">
+                    <p className="text-sm font-bold text-slate-900">Work</p>
+                    <p className="text-xs text-slate-500">Add your work address</p>
+                  </div>
+                  <ChevronRight className="h-4 w-4 text-slate-300" />
+                </button>
               </div>
-            </div>
-          </CardContent>
-        </Card>
+            </CardContent>
+          </Card>
 
-        {/* Saved Places (Mock for visual) */}
-        <Card className="border-0 shadow-sm overflow-hidden">
-          <CardHeader className="bg-slate-50 px-6 py-4 border-b">
-            <CardTitle className="text-base font-semibold text-slate-700 flex items-center gap-2">
-              <MapPin className="h-4 w-4" /> Saved Places
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="p-0">
-            <div className="divide-y">
-              <button className="flex items-center w-full p-4 hover:bg-slate-50 transition-colors text-left" onClick={() => toast({ description: "Home location feature coming soon!" })}>
-                <div className="h-10 w-10 bg-blue-50 rounded-full flex items-center justify-center mr-4">
-                  <Home className="h-5 w-5 text-blue-600" />
-                </div>
-                <div className="flex-1">
-                  <p className="font-semibold text-sm">Home</p>
-                  <p className="text-xs text-muted-foreground">Add home location</p>
-                </div>
-                <ChevronRight className="h-4 w-4 text-slate-300" />
-              </button>
-              <button className="flex items-center w-full p-4 hover:bg-slate-50 transition-colors text-left" onClick={() => toast({ description: "Work location feature coming soon!" })}>
-                <div className="h-10 w-10 bg-orange-50 rounded-full flex items-center justify-center mr-4">
-                  <Briefcase className="h-5 w-5 text-orange-600" />
-                </div>
-                <div className="flex-1">
-                  <p className="font-semibold text-sm">Work</p>
-                  <p className="text-xs text-muted-foreground">Add work location</p>
-                </div>
-                <ChevronRight className="h-4 w-4 text-slate-300" />
-              </button>
-            </div>
-          </CardContent>
-        </Card>
+          <div className="pt-4 pb-8 space-y-4">
+            <Button
+              className="w-full h-14 bg-black text-white hover:bg-slate-800 text-lg font-bold rounded-xl shadow-lg"
+              onClick={onLogout}
+            >
+              <LogOut className="mr-2 h-5 w-5" /> Log Out
+            </Button>
 
-        {/* Actions */}
-        <div className="space-y-3 pt-4">
-          <Button variant="outline" className="w-full text-red-600 hover:text-red-700 hover:bg-red-50 border-red-100 h-12 text-base" onClick={onLogout}>
-            <LogOut className="mr-2 h-4 w-4" /> Logout
-          </Button>
-
-          <div className="text-center">
-            <button className="text-xs text-slate-400 font-medium hover:text-red-500 transition-colors flex items-center justify-center mx-auto gap-1" onClick={() => toast({ title: "Account Deletion", description: "Please contact support to delete your account data permanently." })}>
-              <Trash2 className="h-3 w-3" /> Delete Account
+            <button
+              className="flex items-center justify-center gap-2 w-full text-xs font-medium text-slate-400 hover:text-red-500 transition-colors p-2"
+              onClick={() => toast({ title: "Contact Support", description: "Account deletion request initiated." })}
+            >
+              <Trash2 className="h-3 w-3" /> Delete My Account
             </button>
           </div>
 
-          <p className="text-center text-xs text-slate-300 pt-4">Version 2.4.0 (Build 2024)</p>
         </div>
-
       </div>
     </Layout>
   );

@@ -53,8 +53,22 @@ function App() {
   const [activeChatRideId, setActiveChatRideId] = useState<string | null>(null);
   // New state to control if side menu should be open when returning to home
   const [shouldOpenSideMenu, setShouldOpenSideMenu] = useState(false);
+  const [language, setLanguage] = useState<string>('English');
 
   const { user: firebaseUser, isUserLoading, firestore } = useFirebase();
+
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      const savedLang = localStorage.getItem('rider-app-language');
+      if (savedLang) setLanguage(savedLang);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      localStorage.setItem('rider-app-language', language);
+    }
+  }, [language]);
 
   useEffect(() => {
     const timer = setTimeout(async () => {
@@ -276,6 +290,11 @@ function App() {
     setCurrentScreen('home');
   };
 
+  const navigateBackToMap = () => {
+    setShouldOpenSideMenu(false);
+    setCurrentScreen('home');
+  };
+
   const openChat = (rideId: string) => {
     setActiveChatRideId(rideId);
     setCurrentScreen('chat');
@@ -346,7 +365,7 @@ function App() {
       case 'wallet':
         return <WalletPage navigateTo={navigateTo} onBack={navigateBackToMenu} />;
       case 'profile':
-        return <ProfilePage user={appUser} navigateTo={navigateTo} onUserUpdate={handleUserUpdate} onLogout={onLogout} onBack={navigateBackToMenu} />;
+        return <ProfilePage user={appUser} navigateTo={navigateTo} onUserUpdate={handleUserUpdate} onLogout={onLogout} onBack={navigateBackToMap} />;
       case 'help':
         return <HelpPage navigateTo={navigateTo} onBack={navigateBackToMenu} />;
       case 'safety':
@@ -366,7 +385,7 @@ function App() {
       case 'claims':
         return <ClaimsPage navigateTo={navigateTo} onBack={navigateBackToMenu} />;
       case 'settings':
-        return <SettingsPage navigateTo={navigateTo} onLogout={onLogout} onBack={navigateBackToMenu} />;
+        return <SettingsPage navigateTo={navigateTo} onLogout={onLogout} onBack={navigateBackToMenu} currentLanguage={language} onLanguageChange={setLanguage} />;
       case 'my-rating':
         return <MyRatingPage navigateTo={navigateTo} onBack={navigateBackToMenu} />;
       case 'offers':
@@ -379,7 +398,7 @@ function App() {
           if (userRole === 'admin') {
             return <AdminDashboardPage user={appUser} onLogout={onLogout} navigateTo={navigateTo} currentScreen={currentScreen} />;
           }
-          return <HomePage user={appUser} onRideComplete={handleRideComplete} navigateTo={navigateTo} handleLogout={onLogout} openChat={openChat} activeRideId={activeRideId} onActiveRideIdChange={setActiveRideId} initialSideMenuOpen={shouldOpenSideMenu} />;
+          return <HomePage user={appUser} onRideComplete={handleRideComplete} navigateTo={navigateTo} handleLogout={onLogout} openChat={openChat} activeRideId={activeRideId} onActiveRideIdChange={setActiveRideId} initialSideMenuOpen={shouldOpenSideMenu} currentLanguage={language} />;
         }
         return <RoleSelectionPage onRoleSelect={handleRoleSelection} />;
     }

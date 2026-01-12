@@ -26,11 +26,17 @@ type HomePageProps = {
   activeRideId: string | null;
   onActiveRideIdChange: (rideId: string | null) => void;
   initialSideMenuOpen?: boolean;
+  currentLanguage?: string;
 };
 
-export default function HomePage({ user, onRideComplete, navigateTo, handleLogout, openChat, activeRideId, onActiveRideIdChange: setActiveRideId, initialSideMenuOpen = false }: HomePageProps) {
+export default function HomePage({ user, onRideComplete, navigateTo, handleLogout, openChat, activeRideId, onActiveRideIdChange: setActiveRideId, initialSideMenuOpen = false, currentLanguage = 'English' }: HomePageProps) {
   const [stage, setStage] = useState<Stage>('idle');
   const [sideMenuOpen, setSideMenuOpen] = useState(initialSideMenuOpen);
+
+  useEffect(() => {
+    setSideMenuOpen(initialSideMenuOpen);
+  }, [initialSideMenuOpen]);
+
   const [pickup, setPickup] = useState('Your Current Location');
   const [destination, setDestination] = useState('');
   const [selectedService, setSelectedService] = useState<Service['id']>('Bike');
@@ -293,7 +299,7 @@ export default function HomePage({ user, onRideComplete, navigateTo, handleLogou
 
       {stage !== 'searching' && stage !== 'selecting_service' && (
         <header className="absolute top-0 left-0 right-0 p-4 flex justify-between items-center z-10">
-          <SideMenu user={user} navigateTo={navigateTo} onLogout={handleLogout}>
+          <SideMenu user={user} navigateTo={navigateTo} onLogout={handleLogout} open={sideMenuOpen} onOpenChange={setSideMenuOpen} currentLanguage={currentLanguage}>
             <Button variant="ghost" size="icon" className="h-12 w-12 bg-card rounded-full shadow-lg">
               <Menu />
             </Button>
@@ -318,27 +324,37 @@ export default function HomePage({ user, onRideComplete, navigateTo, handleLogou
       {stage === 'idle' && (
         <>
           <div className="absolute top-20 left-0 right-0 p-4 space-y-4">
-            {/* Services Grid */}
-            <div className="grid grid-cols-4 gap-2">
+            {/* Services Grid - Rapido Style */}
+            <div className="grid grid-cols-4 gap-3 px-2">
               {[
-                { name: 'Bike', icon: Bike },
-                { name: 'Auto', icon: Car },
-                { name: 'Cab', icon: Car },
-                { name: 'Parcel', icon: Package }
+                { name: 'Bike', icon: Bike, color: 'bg-yellow-100 text-[#F9C935]' },
+                { name: 'Auto', icon: Car, color: 'bg-yellow-100 text-[#F9C935]' },
+                { name: 'Cab', icon: Car, color: 'bg-yellow-100 text-[#F9C935]' },
+                { name: 'Parcel', icon: Package, color: 'bg-yellow-100 text-[#F9C935]' }
               ].map((item, index) => (
-                <div key={item.name + index} className="flex flex-col items-center bg-card p-3 rounded-xl shadow-sm border border-border/50 transition-all hover:scale-105 active:scale-95 cursor-pointer" onClick={() => setStage('searching')}>
-                  <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mb-1 text-primary">
-                    <item.icon className="h-6 w-6" />
+                <div
+                  key={item.name + index}
+                  className="flex flex-col items-center justify-center bg-white p-2 py-4 rounded-2xl shadow-sm border border-slate-100 transition-all hover:scale-105 active:scale-95 cursor-pointer"
+                  onClick={() => setStage('searching')}
+                >
+                  <div className={`w-14 h-14 ${item.color} rounded-full flex items-center justify-center mb-2`}>
+                    <item.icon className="h-7 w-7" />
                   </div>
-                  <span className="text-xs font-semibold">{item.name}</span>
+                  <span className="text-sm font-bold text-slate-800">{item.name}</span>
                 </div>
               ))}
             </div>
 
-            {/* Saved Places */}
-            <div className="flex gap-3 overflow-x-auto pb-2 scrollbar-hide">
-              {['Home', 'Office', 'Gym', 'Mall'].map((place) => (
-                <Button key={place} variant="outline" className="rounded-full px-6 h-9 bg-card/90 shadow-sm border-0 whitespace-nowrap" onClick={() => setStage('searching')}>
+            {/* Saved Places - Rapido Style */}
+            <div className="flex gap-3 overflow-x-auto pb-4 pt-2 px-2 scrollbar-hide">
+              {['Home', 'Office', 'Gym', 'Mall', 'Cafe'].map((place) => (
+                <Button
+                  key={place}
+                  variant="outline"
+                  className="rounded-full px-6 h-10 bg-white shadow-sm border-slate-200 text-slate-700 font-bold whitespace-nowrap hover:bg-slate-50"
+                  onClick={() => setStage('searching')}
+                >
+                  <div className={`w-2 h-2 rounded-full mr-2 ${place === 'Home' ? 'bg-green-500' : place === 'Office' ? 'bg-blue-500' : 'bg-slate-300'}`} />
                   {place}
                 </Button>
               ))}

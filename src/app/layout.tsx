@@ -4,6 +4,7 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 
 import { FirebaseClientProvider } from "@/firebase/client-provider";
+import { NotificationListener } from "@/components/NotificationListener";
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
 
@@ -26,6 +27,7 @@ export default function RootLayout({
       </head>
       <body className="bg-background font-body antialiased">
         <FirebaseClientProvider>
+          <NotificationListener />
           {children}
           <Toaster />
         </FirebaseClientProvider>

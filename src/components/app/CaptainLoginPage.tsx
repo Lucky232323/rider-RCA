@@ -188,17 +188,17 @@ export default function CaptainLoginPage({ onLoginSuccess, navigateTo, onDetails
                     <div className="space-y-2">
                       <Label className="text-slate-300">Gender</Label>
                       <RadioGroup onValueChange={setGender} value={gender} className="flex gap-2 pt-1">
-                        <div className="flex items-center justify-center w-8 h-8 rounded-full bg-slate-900 border border-slate-700 cursor-pointer has-[:checked]:bg-yellow-500 has-[:checked]:text-black transition-colors">
+                        <div className="flex items-center justify-center w-10 h-10 rounded-full bg-slate-800 border border-slate-700 cursor-pointer has-[:checked]:bg-yellow-500 has-[:checked]:text-black has-[:checked]:border-yellow-500 transition-all duration-200">
                           <RadioGroupItem value="male" id="cm" className="sr-only" />
-                          <Label htmlFor="cm" className="cursor-pointer text-xs font-bold">M</Label>
+                          <Label htmlFor="cm" className="cursor-pointer text-sm font-bold text-white/70 hover:text-white has-[:checked]:text-black pointer-events-none">M</Label>
                         </div>
-                        <div className="flex items-center justify-center w-8 h-8 rounded-full bg-slate-900 border border-slate-700 cursor-pointer has-[:checked]:bg-yellow-500 has-[:checked]:text-black transition-colors">
+                        <div className="flex items-center justify-center w-10 h-10 rounded-full bg-slate-800 border border-slate-700 cursor-pointer has-[:checked]:bg-yellow-500 has-[:checked]:text-black has-[:checked]:border-yellow-500 transition-all duration-200">
                           <RadioGroupItem value="female" id="cf" className="sr-only" />
-                          <Label htmlFor="cf" className="cursor-pointer text-xs font-bold">F</Label>
+                          <Label htmlFor="cf" className="cursor-pointer text-sm font-bold text-white/70 hover:text-white has-[:checked]:text-black pointer-events-none">F</Label>
                         </div>
-                        <div className="flex items-center justify-center w-8 h-8 rounded-full bg-slate-900 border border-slate-700 cursor-pointer has-[:checked]:bg-yellow-500 has-[:checked]:text-black transition-colors">
+                        <div className="flex items-center justify-center w-10 h-10 rounded-full bg-slate-800 border border-slate-700 cursor-pointer has-[:checked]:bg-yellow-500 has-[:checked]:text-black has-[:checked]:border-yellow-500 transition-all duration-200">
                           <RadioGroupItem value="other" id="co" className="sr-only" />
-                          <Label htmlFor="co" className="cursor-pointer text-xs font-bold">O</Label>
+                          <Label htmlFor="co" className="cursor-pointer text-sm font-bold text-white/70 hover:text-white has-[:checked]:text-black pointer-events-none">O</Label>
                         </div>
                       </RadioGroup>
                     </div>
